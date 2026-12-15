@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px; /* sticky header */
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+  /* One clear focus style everywhere: a thick signal-yellow outline. */
+  :focus-visible {
+    outline: 4px solid theme("colors.signal");
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+@layer components {
+  /* Map stations grow a little on hover and keyboard focus. */
+  .map-station .map-dot {
+    transition: r 0.15s ease;
+  }
+  .map-station:hover .map-dot,
+  .map-station:focus-visible .map-dot {
+    r: 14;
+  }
+  .map-station:focus-visible {
+    outline: none;
+  }
+  .map-station:focus-visible .map-dot {
+    stroke: theme("colors.ink");
+  }
+}
